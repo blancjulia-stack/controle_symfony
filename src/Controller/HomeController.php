@@ -18,6 +18,7 @@ final class HomeController extends AbstractController
         'presentation_ticket' => 'Veuillez remplir le formulaire pour que nous puissions traiter votre demande',
         'url_admin' => '/pages/admin', 
         'url_employe' => '/pages/employe',
+        'url_login' => '/security/login',
         'url_home' =>'/'
     ]);
     }
