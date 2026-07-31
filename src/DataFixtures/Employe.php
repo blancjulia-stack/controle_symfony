@@ -17,7 +17,7 @@ class Employe extends Fixture
     {
         $employe = new User();
         $employe->setEmail('employe@site.local');
-        $employe->setRoles(['ROLE_ADMIN']);
+        $employe->setRoles(['ROLE_EMPLOYE']);
         $employe->setPassword(
             $this->passwordHasher->hashPassword($employe, 'employe1')
         );

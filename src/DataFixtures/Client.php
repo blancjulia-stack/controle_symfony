@@ -16,8 +16,8 @@ class Client extends Fixture
     public function load(ObjectManager $manager): void
     {
         $client = new User();
-        $client->setEmail('clientclient@site.local');
-        $client->setRoles(['ROLE_ADMIN']);
+        $client->setEmail('client1@site.local');
+        $client->setRoles(['ROLE_CLIENT']);
         $client->setPassword(
             $this->passwordHasher->hashPassword($client, 'client1')
         );

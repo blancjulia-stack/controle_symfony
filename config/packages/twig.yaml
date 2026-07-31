@@ -1,6 +1,12 @@
 twig:
-    file_name_pattern: '*.twig'
+    file_name_pattern: "*.twig"
+    globals:
+            url_home: "/"
+            url_admin: "/pages/admin"
+            url_employe: "/pages/employe"
+            url_login: "/security/login"
 
 when@test:
     twig:
         strict_variables: true
+        

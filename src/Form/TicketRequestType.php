@@ -7,6 +7,7 @@ use App\Entity\Ticket;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -22,9 +23,10 @@ class TicketRequestType extends AbstractType
                 'attr' => ['class' => 'form-control']
             ])
             // La catégorie sous forme de liste déroulante
+            
             ->add('categorie', EntityType::class, [
                 'class' => Categorie::class,
-                'choice_label' => 'nom',
+                'choice_label' => 'libelle',
                 'label' => 'Catégorie',
                 'attr' => ['class' => 'form-control'],
             ])
@@ -33,6 +35,7 @@ class TicketRequestType extends AbstractType
                 'label' => 'Description',
                 'attr' => ['class' => 'form-control', 'rows' => 5],
             ])
+            ->add('Vlider', SubmitType::class)
         ;
     }
 

@@ -61,6 +61,9 @@ class LoginAuthenticator extends AbstractLoginFormAuthenticator
         if (in_array('ROLE_EMPLOYEE', $roles, true) || in_array('ROLE_EMPLOYE', $roles, true)) {
             return new RedirectResponse($this->urlGenerator->generate('app_employe'));
         }
+        if (in_array('ROLE_CLIENT', $roles, true) || in_array('ROLE_CLIENT', $roles, true)) {
+            return new RedirectResponse($this->urlGenerator->generate('app_client'));
+        }
 
         // Redirection par défaut pour un client / utilisateur classique
         return new RedirectResponse($this->urlGenerator->generate('app_home'));
