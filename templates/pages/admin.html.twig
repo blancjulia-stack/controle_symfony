@@ -2,43 +2,81 @@
 
 {% block title %}Administrateur{% endblock %}
 
-
 {% block body %}
-	<nav class="navbar navbar-expand-lg bg-body-tertiary">
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">Navbar</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page"  href="{{ url_home }}">Accueil</a></li>
+          <a class="nav-link active" aria-current="page" href="{{ url_home }}">Accueil</a>
         </li>
-        
+        <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_logout') }}">Se déconnecter</a>
         </li>
-		<li class="nav-item">
-          <a class="nav-link" href=""#"">se deconnecter</a></li>
-        </li>
-       
       </ul>
-      
     </div>
   </div>
 </nav>
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
 
-<div class="example-wrapper">
-    <h1>Bonjour administrateur </h1>
-    <h2>Visualisez les tickets selon leur état:</h2>
-    <p>Veuillez selectionner l'etat des tickets sur lesquels vous souhaitez travailler</p>
-<p>ici afficher le formulaire pour avoir acces a l etat des ticket<p>
-<p> afficher liste des tickets, au click ca affiche le formulaire pour pouvoir le modifier </p>
+<div class="example-wrapper" style="margin: 1em auto; max-width: 800px; width: 95%;">
+    <h1>Bonjour administrateur</h1>
 
-   
-   
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <h2>Visualisez les tickets selon leur état :</h2>
+
+    <form method="GET" action="{{ path('app_admin') }}">
+        <div class="mb-3">
+            <label for="etatSelect" class="form-label">Filtrer par état :</label>
+            <select name="etat" id="etatSelect" class="form-select" onchange="this.form.submit()">
+                <option value="">Tous les états</option>
+                {% for etat in etats %}
+                    <option value="{{ etat.id }}" {% if app.request.query.get('etat') == etat.id %}selected{% endif %}>
+                        {{ etat.etat }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <noscript><button type="submit" class="btn btn-primary">Afficher</button></noscript>
+    </form>
+
+    <hr>
+
+    <h2>Liste des tickets :</h2>
+    <ul class="list-group">
+        {% for ticket in tickets %}
+            <li class="list-group-item">
+                <a href="{{ path('app_admin', { id: ticket.id, etat: app.request.query.get('etat') }) }}" style="text-decoration: none;">
+                    Ticket #{{ ticket.id }} — {{ ticket.description|slice(0, 50) }}
+                    {% if ticket.etat %}
+                        <span class="badge bg-secondary">{{ ticket.etat }}</span>
+                    {% endif %}
+                </a>
+            </li>
+        {% else %}
+            <li class="list-group-item">Aucun ticket trouvé.</li>
+        {% endfor %}
+    </ul>
+
+    {% if ticketAModifier %}
+        <hr>
+        <h2>Modifier le ticket #{{ ticketAModifier.id }}</h2>
+
+        {{ form_start(ticketForm) }}
+            {{ form_row(ticketForm.auteur) }}
+            {{ form_row(ticketForm.description) }}
+            {{ form_row(ticketForm.etat) }}
+            {{ form_row(ticketForm.responsable) }}
+            {{ form_row(ticketForm.categorie) }}
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('app_admin', { etat: app.request.query.get('etat') }) }}" class="btn btn-secondary">Annuler</a>
+        {{ form_end(ticketForm) }}
+    {% endif %}
 </div>
 {% endblock %}

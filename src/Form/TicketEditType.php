@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Categorie;
+use App\Entity\Etat;
+use App\Entity\Ticket;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class TicketEditType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('auteur', TextType::class, [
+                'disabled' => true, // lecture seule, non modifiable et non soumis
+                'label' => 'Auteur',
+            ])
+            ->add('description', TextareaType::class, [
+                'disabled' => true,
+                'label' => 'Description',
+                'attr' => [
+                    'rows' => 5,
+                ],
+            ])
+            ->add('etat', EntityType::class, [
+                'class' => Etat::class,
+                'choice_label' => 'etat',
+                'choice_value' => 'etat',
+                'mapped' => false,
+                'label' => 'Nouvel état',
+            ])
+            ->add('responsable')
+            ->add('categorie', EntityType::class, [
+                'class' => Categorie::class,
+                'choice_label' => 'libelle',
+                'label' => 'Catégorie',
+                'attr' => ['class' => 'form-control'],
+            ]);
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Ticket::class,
+        ]);
+    }
+}

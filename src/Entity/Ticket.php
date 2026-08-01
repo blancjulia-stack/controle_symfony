@@ -30,8 +30,8 @@ class Ticket
     #[ORM\JoinColumn(nullable: false)]
     private ?Categorie $categorie = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $etat = null;
+  #[ORM\Column(length: 255, nullable: true)]
+private ?string $etat = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $responsable = null;

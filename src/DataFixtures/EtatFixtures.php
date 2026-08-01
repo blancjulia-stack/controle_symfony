@@ -11,11 +11,11 @@ class EtatFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         // Les valeurs demandées par ton professeur
-        $nomsEtat = ['Nouveau', 'Ouvert', 'Resolu', 'Ferme', ];
+        $nomsEtat = ['Nouveau', 'Ouvert', 'Resolu', 'Ferme',];
 
         foreach ($nomsEtat as $nom) {
             $etat = new Etat();
-            $etat->setEtat($nom); 
+            $etat->setEtat($nom);
 
             $manager->persist($etat);
         }

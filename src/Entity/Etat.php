@@ -14,7 +14,7 @@ class Etat
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $Etat = null;
+    private ?string $etat = null;
 
     public function getId(): ?int
     {
@@ -23,12 +23,12 @@ class Etat
 
     public function getEtat(): ?string
     {
-        return $this->Etat;
+        return $this->etat;
     }
 
-    public function setEtat(string $Etat): static
+    public function setEtat(string $etat): static
     {
-        $this->Etat = $Etat;
+        $this->etat = $etat;
 
         return $this;
     }

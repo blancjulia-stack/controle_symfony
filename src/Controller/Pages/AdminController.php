@@ -2,21 +2,81 @@
 
 namespace App\Controller\Pages;
 
+use App\Entity\Ticket;
+use App\Form\TicketEditType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\EtatRepository;
+use App\Repository\TicketRepository;
 
 final class AdminController extends AbstractController
 {
-    #[Route('/pages/admin', name: 'app_admin')]
-    public function index(): Response
-    {
+    #[Route('/pages/admin', name: 'app_admin', methods: ['GET', 'POST'])]
+    public function index(
+        Request $request,
+        TicketRepository $ticketRepository,
+        EtatRepository $etatRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
+        // 1. Filtrage de la liste par état (via ?etat=X)
+        $etatFiltreId = $request->query->get('etat');
+
+        if ($etatFiltreId) {
+            $etatFiltreObj = $etatRepository->find($etatFiltreId);
+            $tickets = $etatFiltreObj
+                ? $ticketRepository->findBy(['etat' => $etatFiltreObj->getEtat()])
+                : [];
+        } else {
+            $tickets = $ticketRepository->findAll();
+        }
+
+        $etats = $etatRepository->findAll();
+
+        // 2. Gestion du formulaire d'édition (via ?id=X)
+        $ticketId = $request->query->get('id');
+        $form = null;
+        $ticketAModifier = null;
+
+        if ($ticketId) {
+            $ticketAModifier = $ticketRepository->find($ticketId);
+
+            if ($ticketAModifier) {
+                $form = $this->createForm(TicketEditType::class, $ticketAModifier);
+                $form->handleRequest($request);
+
+                if ($form->isSubmitted() && $form->isValid()) {
+                    $etatChoisi = $form->get('etat')->getData();
+
+                    if ($etatChoisi) {
+                        $ticketAModifier->setEtat($etatChoisi->getEtat());
+
+                        if ($etatChoisi->getEtat() === 'Clôturé') {
+                            $ticketAModifier->setDateCloture(new \DateTimeImmutable());
+                        }
+                    }
+
+                    $entityManager->flush();
+
+                    $this->addFlash('success', 'Le ticket a bien été mis à jour.');
+
+                    return $this->redirectToRoute('app_admin');
+                }
+            }
+        }
+
         return $this->render('pages/admin.html.twig', [
+            'tickets' => $tickets,
+            'etats' => $etats,
             'titre' => 'Espace Administrateur',
             'controller_name' => 'AdminController',
-            'url_admin' => '/pages/admin', 
-        'url_employe' => '/pages/employe',
-        'url_home' =>'/'
+            'url_admin' => '/pages/admin',
+            'url_employe' => '/pages/employe',
+            'url_home' => '/',
+            'ticketForm' => $form ? $form->createView() : null,
+            'ticketAModifier' => $ticketAModifier,
         ]);
     }
 }

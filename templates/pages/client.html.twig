@@ -18,6 +18,9 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="{{ url_home }}">Accueil</a>
         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_logout') }}">Se déconnecter</a>
+        </li>
       </ul>
     </div>
   </div>
@@ -30,6 +33,16 @@
     <button type="submit" class="btn btn-primary">Envoyer</button>
 {{ form_end(clientForm) }}
 
-<h2>Catégories disponibles :</h2>
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">
+        {{ message }}
+    </div>
+{% endfor %}
+
+{% for message in app.flashes('error') %}
+    <div class="alert alert-danger">
+        {{ message }}
+    </div>
+{% endfor %}
 
 {% endblock %}
