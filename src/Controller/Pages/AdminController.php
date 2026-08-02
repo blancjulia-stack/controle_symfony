@@ -2,7 +2,7 @@
 
 namespace App\Controller\Pages;
 
-use App\Entity\Ticket;
+
 use App\Form\TicketEditType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,21 +21,25 @@ final class AdminController extends AbstractController
         EtatRepository $etatRepository,
         EntityManagerInterface $entityManager
     ): Response {
-        // 1. Filtrage de la liste par état (via ?etat=X)
+        // 1. Filtrage de la liste par état 
         $etatFiltreId = $request->query->get('etat');
 
+       
         if ($etatFiltreId) {
             $etatFiltreObj = $etatRepository->find($etatFiltreId);
-            $tickets = $etatFiltreObj
-                ? $ticketRepository->findBy(['etat' => $etatFiltreObj->getEtat()])
-                : [];
+
+            if ($etatFiltreObj) {
+                $tickets = $ticketRepository->findBy(['etat' => $etatFiltreObj->getEtat()]);
+            } else {
+                $tickets = [];
+            }
         } else {
             $tickets = $ticketRepository->findAll();
         }
 
         $etats = $etatRepository->findAll();
 
-        // 2. Gestion du formulaire d'édition (via ?id=X)
+        // 2. Gestion du formulaire d'édition 
         $ticketId = $request->query->get('id');
         $form = null;
         $ticketAModifier = null;
@@ -50,10 +54,11 @@ final class AdminController extends AbstractController
                 if ($form->isSubmitted() && $form->isValid()) {
                     $etatChoisi = $form->get('etat')->getData();
 
+
                     if ($etatChoisi) {
                         $ticketAModifier->setEtat($etatChoisi->getEtat());
 
-                        if ($etatChoisi->getEtat() === 'Clôturé') {
+                        if ($etatChoisi->getEtat() === 'Ferme') {
                             $ticketAModifier->setDateCloture(new \DateTimeImmutable());
                         }
                     }

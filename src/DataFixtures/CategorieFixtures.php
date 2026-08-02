@@ -10,7 +10,7 @@ class CategorieFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        // Les valeurs demandées par ton professeur
+      
         $nomsCategories = ['Incident', 'Panne', 'Evolution', 'Anomalie', 'Information'];
 
         foreach ($nomsCategories as $nom) {

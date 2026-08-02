@@ -74,6 +74,7 @@
             {{ form_row(ticketForm.etat) }}
             {{ form_row(ticketForm.responsable) }}
             {{ form_row(ticketForm.categorie) }}
+            {{ form_row(ticketForm.dateCloture) }}
             <button type="submit" class="btn btn-primary">Enregistrer</button>
             <a href="{{ path('app_admin', { etat: app.request.query.get('etat') }) }}" class="btn btn-secondary">Annuler</a>
         {{ form_end(ticketForm) }}

@@ -4,7 +4,7 @@ namespace App\Controller\Pages;
 
 use App\Entity\Ticket;
 use App\Form\TicketRequestType;
-use App\Repository\EtatRepository; // 1. N'oublie pas d'importer le repository
+use App\Repository\EtatRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

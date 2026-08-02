@@ -2,21 +2,77 @@
 
 namespace App\Controller\Pages;
 
+use App\Form\TicketForEmployeType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\EtatRepository;
+use App\Repository\TicketRepository;
 
 final class EmployeController extends AbstractController
 {
     #[Route('/pages/employe', name: 'app_employe')]
-    public function index(): Response
+    public function index( Request $request,
+        TicketRepository $ticketRepository,
+        EtatRepository $etatRepository,
+        EntityManagerInterface $entityManager): Response
     {
+        $etatFiltreId = $request->query->get('etat');
+         
+        if ($etatFiltreId) {
+            $etatFiltreObj = $etatRepository->find($etatFiltreId);
+
+            if ($etatFiltreObj) {
+                $tickets = $ticketRepository->findBy(['etat' => $etatFiltreObj->getEtat()]);
+            } else {
+                $tickets = [];
+            }
+        } else {
+            $tickets = $ticketRepository->findAll();
+        }
+
+        $etats = $etatRepository->findAll();
+           $ticketId = $request->query->get('id');
+        $form = null;
+        $ticketForEmploye = null;
+
+        if ($ticketId) {
+            $ticketForEmploye = $ticketRepository->find($ticketId);
+
+            if ($ticketForEmploye) {
+                $form = $this->createForm(TicketForEmployeType::class, $ticketForEmploye);
+                $form->handleRequest($request);
+
+                if ($form->isSubmitted() && $form->isValid()) {
+                    $etatChoisi = $form->get('etat')->getData();
+
+
+                    if ($etatChoisi) {
+                        $ticketForEmploye->setEtat($etatChoisi->getEtat());
+
+                       
+                    }
+
+                    $entityManager->flush();
+
+                    $this->addFlash('success', 'Le ticket a bien été mis à jour.');
+
+                    return $this->redirectToRoute('app_employe');
+                }
+            }
+        }
         return $this->render('pages/employe.html.twig', [
-               'titre' => 'Espace Employé',
+            'titre' => 'Espace Employé',
             'controller_name' => 'EmployeController',
-            'url_admin' => '/pages/admin', 
-        'url_employe' => '/pages/employe',
-        'url_home' =>'/'
+            'url_admin' => '/pages/admin',
+            'url_employe' => '/pages/employe',
+            'url_home' => '/',
+            'tickets' => $tickets,
+            'etats' => $etats,
+             'ticketForm' => $form ? $form->createView() : null,
+            'ticketForEmploye' => $ticketForEmploye,
         ]);
     }
 }

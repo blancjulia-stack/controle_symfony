@@ -18,7 +18,7 @@ class TicketEditType extends AbstractType
     {
         $builder
             ->add('auteur', TextType::class, [
-                'disabled' => true, // lecture seule, non modifiable et non soumis
+                'disabled' => true, 
                 'label' => 'Auteur',
             ])
             ->add('description', TextareaType::class, [
@@ -41,6 +41,12 @@ class TicketEditType extends AbstractType
                 'choice_label' => 'libelle',
                 'label' => 'Catégorie',
                 'attr' => ['class' => 'form-control'],
+            ])
+            ->add('dateCloture', \Symfony\Component\Form\Extension\Core\Type\DateTimeType::class, [
+                'widget' => 'single_text', 
+                'label' => 'Date de clôture',
+                'required' => false, 
+
             ]);
     }
 
