@@ -15,25 +15,37 @@ class Ticket
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+#[Assert\Length(min: 20, max: 255)]
     private ?string $auteur = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $dateOuverture = null;
 
+    
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $dateCloture = null;
 
+    
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank]
+#[Assert\Length(min: 20, max: 1700)]
     private ?string $description = null;
 
     #[ORM\ManyToOne(inversedBy: 'tickets')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank]
+#[Assert\Length(min: 20, max: 250)]
     private ?Categorie $categorie = null;
 
   #[ORM\Column(length: 255, nullable: true)]
+  #[Assert\NotBlank]
+#[Assert\Length(min: 20, max: 255)]
 private ?string $etat = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\NotBlank]
+#[Assert\Length(min: 20, max: 255)]
     private ?string $responsable = null;
 
     public function getId(): ?int
