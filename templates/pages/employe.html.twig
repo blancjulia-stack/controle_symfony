@@ -1,66 +1,67 @@
 {% extends 'base.html.twig' %}
-{% block title %}Employé{% endblock %}
-{% block body %}
-	<nav class="navbar navbar-expand-lg bg-body-tertiary">
- <div class="example-wrapper" style="margin: 1em auto; max-width: 800px; width: 95%;">
-    <h1>Bonjour Employé</h1>
-
-    {% for message in app.flashes('success') %}
-        <div class="alert alert-success">{{ message }}</div>
-    {% endfor %}
-    {% for message in app.flashes('error') %}
-        <div class="alert alert-danger">{{ message }}</div>
-    {% endfor %}
-
-    <h2>Visualisez les tickets selon leur état :</h2>
-
-    <form method="GET" action="{{ path('app_employe') }}">
-        <div class="mb-3">
-            <label for="etatSelect" class="form-label">Filtrer par état :</label>
-            <select name="etat" id="etatSelect" class="form-select" onchange="this.form.submit()">
-                <option value="">Tous les états</option>
-                {% for etat in etats %}
-                    <option value="{{ etat.id }}" {% if app.request.query.get('etat') == etat.id %}selected{% endif %}>
-                        {{ etat.etat }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-        <noscript><button type="submit" class="btn btn-primary">Afficher</button></noscript>
-    </form>
-
-    <hr>
-
-    <h2>Liste des tickets :</h2>
-    <ul class="list-group">
-        {% for ticket in tickets %}
-            <li class="list-group-item">
-                <a href="{{ path('app_employe', { id: ticket.id, etat: app.request.query.get('etat') }) }}" style="text-decoration: none;">
-                    Ticket #{{ ticket.id }} — {{ ticket.description|slice(0, 50) }}
-                    {% if ticket.etat %}
-                        <span class="badge bg-secondary">{{ ticket.etat }}</span>
-                    {% endif %}
-                </a>
-            </li>
-        {% else %}
-            <li class="list-group-item">Aucun ticket trouvé.</li>
-        {% endfor %}
-    </ul>
-
-    {% if ticketForEmploye %}
-        <hr>
-        <h2>Modifier le ticket #{{ ticketForEmploye.id }}</h2>
-
-        {{ form_start(ticketForm) }}
-            {{ form_row(ticketForm.auteur) }}
-            {{ form_row(ticketForm.description) }}
-            {{ form_row(ticketForm.etat) }}
-            {{ form_row(ticketForm.responsable) }}
-            {{ form_row(ticketForm.categorie) }}
-            {{ form_row(ticketForm.dateCloture) }}
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a href="{{ path('app_employe', { etat: app.request.query.get('etat') }) }}" class="btn btn-secondary">Annuler</a>
-        {{ form_end(ticketForm) }}
-    {% endif %}
-</div>
+{% block title %}Employé
 {% endblock %}
+{% block body %}
+
+	{% for message in app.flashes('success') %}
+		<div class="alert alert-success">{{ message }}</div>
+	{% endfor %}
+	{% for message in app.flashes('error') %}
+		<div class="alert alert-danger">{{ message }}</div>
+	{% endfor %}
+
+	<h2>Visualisez les tickets selon leur état :</h2>
+
+	<form method="GET" action="{{ path('app_employe') }}">
+		<div class="mb-3">
+			<label for="etatSelect" class="form-label">Filtrer par état :</label>
+			<select name="etat" id="etatSelect" class="form-select" onchange="this.form.submit()">
+				<option value="">Tous les états</option>
+				{% for etat in etats %}
+					<option value="{{ etat.id }}" {% if app.request.query.get('etat') == etat.id %} selected {% endif %}>
+						{{ etat.etat }}
+					</option>
+				{% endfor %}
+			</select>
+		</div>
+		<noscript>
+			<button type="submit" class="btn btn-primary">Afficher</button>
+		</noscript>
+	</form>
+
+	<hr>
+
+	<h2>Liste des tickets :</h2>
+	<ul class="list-group">
+		{% for ticket in tickets %}
+			<li class="list-group-item">
+				<a href="{{ path('app_employe', { id: ticket.id, etat: app.request.query.get('etat') }) }}" style="text-decoration: none;">
+					Ticket #{{ ticket.id }}
+					—
+					{{ ticket.description|slice(0, 50) }}
+					{% if ticket.etat is defined and ticket.etat is not null %}
+						<span class="badge bg-secondary">{{ ticket.etat.etat }}</span>
+					{% endif %}
+				</a>
+			</li>
+		{% else %}
+			<li class="list-group-item">Aucun ticket trouvé.</li>
+		{% endfor %}
+	</ul>
+
+	{% if ticketForEmploye %}
+		<hr>
+		<h2>Modifier le ticket #{{ ticketForEmploye.id }}</h2>
+
+		{{ form_start(ticketForm) }}
+		{{ form_row(ticketForm.auteur) }}
+		{{ form_row(ticketForm.description) }}
+		{{ form_row(ticketForm.etat) }}
+		{{ form_row(ticketForm.responsable) }}
+		{{ form_row(ticketForm.categorie) }}
+		{{ form_row(ticketForm.dateCloture) }}
+		<button type="submit" class="btn btn-primary">Enregistrer</button>
+		<a href="{{ path('app_employe', { etat: app.request.query.get('etat') }) }}" class="btn btn-secondary">Annuler</a>
+		{{ form_end(ticketForm) }}
+	{% endif %}
+</div>{% endblock %}
