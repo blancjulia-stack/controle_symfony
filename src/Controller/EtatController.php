@@ -13,7 +13,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted('ROLE_ADMIN')]
-
 #[Route('/etat')]
 final class EtatController extends AbstractController
 {
@@ -32,11 +31,18 @@ final class EtatController extends AbstractController
         $form = $this->createForm(EtatType::class, $etat);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($etat);
-            $entityManager->flush();
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $entityManager->persist($etat);
+                $entityManager->flush();
 
-            return $this->redirectToRoute('app_etat_index', [], Response::HTTP_SEE_OTHER);
+                $this->addFlash('success', "L'état a bien été créé !");
+
+                return $this->redirectToRoute('app_etat_index', [], Response::HTTP_SEE_OTHER);
+            }
+
+            // Déclenché uniquement si le formulaire est soumis MAIS invalide
+            $this->addFlash('error', 'Impossible de créer le nouvel état, vérifiez les erreurs du formulaire.');
         }
 
         return $this->render('etat/new.html.twig', [
@@ -59,10 +65,16 @@ final class EtatController extends AbstractController
         $form = $this->createForm(EtatType::class, $etat);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $entityManager->flush();
 
-            return $this->redirectToRoute('app_etat_index', [], Response::HTTP_SEE_OTHER);
+                $this->addFlash('success', "L'état a bien été modifié !");
+
+                return $this->redirectToRoute('app_etat_index', [], Response::HTTP_SEE_OTHER);
+            }
+
+            $this->addFlash('error', 'Impossible de modifier cet état, vérifiez les erreurs du formulaire.');
         }
 
         return $this->render('etat/edit.html.twig', [
@@ -77,6 +89,10 @@ final class EtatController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$etat->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($etat);
             $entityManager->flush();
+
+            $this->addFlash('success', "L'état a bien été supprimé !");
+        } else {
+            $this->addFlash('error', 'Jeton CSRF invalide, suppression impossible.');
         }
 
         return $this->redirectToRoute('app_etat_index', [], Response::HTTP_SEE_OTHER);

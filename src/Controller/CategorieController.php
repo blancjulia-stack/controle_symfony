@@ -31,11 +31,17 @@ final class CategorieController extends AbstractController
         $form = $this->createForm(CategorieType::class, $categorie);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($categorie);
-            $entityManager->flush();
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $entityManager->persist($categorie);
+                $entityManager->flush();
 
-            return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
+                $this->addFlash('success', 'La catégorie a bien été créée !');
+
+                return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
+            }
+
+            $this->addFlash('error', 'Impossible de créer la catégorie, vérifiez les erreurs dans le formulaire.');
         }
 
         return $this->render('categorie/new.html.twig', [
@@ -58,10 +64,16 @@ final class CategorieController extends AbstractController
         $form = $this->createForm(CategorieType::class, $categorie);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $entityManager->flush();
 
-            return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
+                $this->addFlash('success', 'La catégorie a bien été modifiée !');
+
+                return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
+            }
+
+            $this->addFlash('error', 'Impossible de modifier la catégorie, vérifiez les erreurs dans le formulaire.');
         }
 
         return $this->render('categorie/edit.html.twig', [
@@ -76,6 +88,10 @@ final class CategorieController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$categorie->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($categorie);
             $entityManager->flush();
+
+            $this->addFlash('success', 'La catégorie a bien été supprimée !');
+        } else {
+            $this->addFlash('error', 'Jeton CSRF invalide, suppression impossible.');
         }
 
         return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
