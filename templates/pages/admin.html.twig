@@ -1,74 +1,92 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Administrateur
-{% endblock %}
+{% block title %}Espace Administration{% endblock %}
 
 {% block body %}
+<div class="container mt-4">
+    <div class="row">
+        
+        <!-- COLONNE GAUCHE (8/12) : Tickets & Édition -->
+        <div class="col-md-8">
+            <h1>Bonjour administrateur</h1>
 
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
 
-	
-		<h1>Bonjour administrateur</h1>
+            <h2>Visualisez les tickets selon leur état :</h2>
 
-		{% for message in app.flashes('success') %}
-			<div class="alert alert-success">{{ message }}</div>
-		{% endfor %}
-		{% for message in app.flashes('error') %}
-			<div class="alert alert-danger">{{ message }}</div>
-		{% endfor %}
+            <form method="GET" action="{{ path('app_admin') }}">
+                <div class="mb-3">
+                    <label for="etatSelect" class="form-label">Filtrer par état :</label>
+                    <select name="etat" id="etatSelect" class="form-select" onchange="this.form.submit()">
+                        <option value="">Tous les états</option>
+                        {% for etat in etats %}
+                            <option value="{{ etat.id }}" {% if app.request.query.get('etat') == etat.id %} selected {% endif %}>
+                                {{ etat.etat }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <noscript>
+                    <button type="submit" class="btn btn-primary">Afficher</button>
+                </noscript>
+            </form>
 
-		<h2>Visualisez les tickets selon leur état :</h2>
+            <hr>
 
-		<form method="GET" action="{{ path('app_admin') }}">
-			<div class="mb-3">
-				<label for="etatSelect" class="form-label">Filtrer par état :</label>
-				<select name="etat" id="etatSelect" class="form-select" onchange="this.form.submit()">
-					<option value="">Tous les états</option>
-					{% for etat in etats %}
-						<option value="{{ etat.id }}" {% if app.request.query.get('etat') == etat.id %} selected {% endif %}>
-							{{ etat.etat }}
-						</option>
-					{% endfor %}
-				</select>
-			</div>
-			<noscript>
-				<button type="submit" class="btn btn-primary">Afficher</button>
-			</noscript>
-		</form>
+            <h2>Liste des tickets :</h2>
+            <ul class="list-group mb-4">
+                {% for ticket in tickets %}
+                    <li class="list-group-item">
+                        <a href="{{ path('app_admin', { id: ticket.id, etat: app.request.query.get('etat') }) }}" style="text-decoration: none;">
+                            Ticket #{{ ticket.id }}
+                            —
+                            {{ ticket.description|slice(0, 50) }}
+                            {% if ticket.etat %}
+                                <span class="badge bg-secondary">{{ ticket.etat.etat }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="list-group-item">Aucun ticket trouvé.</li>
+                {% endfor %}
+            </ul>
 
-		<hr>
+            {% if ticketAModifier %}
+                <hr>
+                <h2>Modifier le ticket #{{ ticketAModifier.id }}</h2>
 
-		<h2>Liste des tickets :</h2>
-		<ul class="list-group">
-			{% for ticket in tickets %}
-				<li class="list-group-item">
-					<a href="{{ path('app_admin', { id: ticket.id, etat: app.request.query.get('etat') }) }}" style="text-decoration: none;">
-						Ticket #{{ ticket.id }}
-						—
-						{{ ticket.description|slice(0, 50) }}
-						{% if ticket.etat %}
-							<span class="badge bg-secondary">{{ ticket.etat.etat }}</span>
-						{% endif %}
-					</a>
-				</li>
-			{% else %}
-				<li class="list-group-item">Aucun ticket trouvé.</li>
-			{% endfor %}
-		</ul>
+                {{ form_start(ticketForm) }}
+                {{ form_row(ticketForm.auteur) }}
+                {{ form_row(ticketForm.description) }}
+                {{ form_row(ticketForm.etat) }}
+                {{ form_row(ticketForm.responsable) }}
+                {{ form_row(ticketForm.categorie) }}
+                {{ form_row(ticketForm.dateCloture) }}
+                <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+                <a href="{{ path('app_admin', { etat: app.request.query.get('etat') }) }}" class="btn btn-secondary mt-2">Annuler</a>
+                {{ form_end(ticketForm) }}
+            {% endif %}
+        </div>
 
-		{% if ticketAModifier %}
-			<hr>
-			<h2>Modifier le ticket #{{ ticketAModifier.id }}</h2>
+        <!-- COLONNE DROITE (4/12) : Barre d'administration (CRUDs) -->
+        <div class="col-md-4">
+            <div class="card shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Administration des données</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ path('app_categorie_index') }}" class="list-group-item list-group-item-action">Gérer les Catégories</a>
+                    <a href="{{ path('app_etat_index') }}" class="list-group-item list-group-item-action">Gérer les États</a>
+                    <a href="{{ path('app_user_index') }}" class="list-group-item list-group-item-action">Gérer les Responsables</a>
+                </div>
+            </div>
+        </div>
 
-			{{ form_start(ticketForm) }}
-			{{ form_row(ticketForm.auteur) }}
-			{{ form_row(ticketForm.description) }}
-			{{ form_row(ticketForm.etat) }}
-			{{ form_row(ticketForm.responsable) }}
-			{{ form_row(ticketForm.categorie) }}
-			{{ form_row(ticketForm.dateCloture) }}
-			<button type="submit" class="btn btn-primary">Enregistrer</button>
-			<a href="{{ path('app_admin', { etat: app.request.query.get('etat') }) }}" class="btn btn-secondary">Annuler</a>
-			{{ form_end(ticketForm) }}
-		{% endif %}
-	
+    </div>
+</div>
 {% endblock %}

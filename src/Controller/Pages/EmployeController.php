@@ -10,7 +10,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\EtatRepository;
 use App\Repository\TicketRepository;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[IsGranted('ROLE_EMPLOYE')]
 final class EmployeController extends AbstractController
 {
     #[Route('/pages/employe', name: 'app_employe')]
@@ -25,7 +27,7 @@ final class EmployeController extends AbstractController
             $etatFiltreObj = $etatRepository->find($etatFiltreId);
 
             if ($etatFiltreObj) {
-                $tickets = $ticketRepository->findBy(['etat' => $etatFiltreObj->getEtat()]);
+                $tickets = $ticketRepository->findBy(['etat' => $etatFiltreObj]);
             } else {
                 $tickets = [];
             }
@@ -50,7 +52,7 @@ final class EmployeController extends AbstractController
 
 
                     if ($etatChoisi) {
-                        $ticketForEmploye->setEtat($etatChoisi->getEtat());
+                        $ticketForEmploye->setEtat($etatChoisi);
 
                        
                     }

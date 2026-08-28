@@ -35,7 +35,7 @@ public function index(
         }
 
         try {
-            $ticket->setEtat($etatObj->getEtat());
+            $ticket->setEtat($etatObj);
 
             $entityManager->persist($ticket);
             $entityManager->flush();
