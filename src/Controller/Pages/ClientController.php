@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 class ClientController extends AbstractController
-{#[Route('/pages/client', name: 'app_client', methods: ['GET', 'POST'])]
+{#[Route('/', name: 'app_client')]
 public function index(
     Request $request,
     EntityManagerInterface $entityManager,

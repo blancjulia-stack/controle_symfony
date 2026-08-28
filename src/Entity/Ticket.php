@@ -5,6 +5,11 @@ namespace App\Entity;
 use App\Repository\TicketRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\Etat;
+use Symfony\Component\Validator\Constraints as Assert;
+use App\Entity\User;
+
+
 
 #[ORM\Entity(repositoryClass: TicketRepository::class)]
 class Ticket
@@ -14,39 +19,42 @@ class Ticket
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    #[Assert\NotBlank]
-#[Assert\Length(min: 20, max: 255)]
+    #[ORM\Column(length: 250)]
+
+    #[Assert\NotBlank(message: 'Merci de renseigner votre adresse e-mail.')]
+    #[Assert\Email(message: 'L\'adresse e-mail "{{ value }}" n\'est pas valide.')]
     private ?string $auteur = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $dateOuverture = null;
 
-    
+
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $dateCloture = null;
 
-    
+
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\NotBlank]
-#[Assert\Length(min: 20, max: 1700)]
+    #[Assert\NotBlank(message: 'La description ne peut pas être vide.')]
+    #[Assert\Length(
+        min: 20,
+        max: 250,
+        minMessage: 'La description doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'La description ne peut pas dépasser {{ limit }} caractères.'
+    )]
     private ?string $description = null;
 
     #[ORM\ManyToOne(inversedBy: 'tickets')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotBlank]
-#[Assert\Length(min: 20, max: 250)]
+   #[Assert\NotNull(message: 'Merci de choisir une catégorie.')]
     private ?Categorie $categorie = null;
 
-  #[ORM\Column(length: 255, nullable: true)]
-  #[Assert\NotBlank]
-#[Assert\Length(min: 20, max: 255)]
-private ?string $etat = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Etat $etat = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\NotBlank]
-#[Assert\Length(min: 20, max: 255)]
-    private ?string $responsable = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?User $responsable = null;
 
     public function getId(): ?int
     {
@@ -113,24 +121,24 @@ private ?string $etat = null;
         return $this;
     }
 
-    public function getEtat(): ?string
+    public function getEtat(): ?Etat
     {
         return $this->etat;
     }
 
-    public function setEtat(?string $etat): static
+    public function setEtat(?Etat $etat): static
     {
         $this->etat = $etat;
 
         return $this;
     }
 
-    public function getResponsable(): ?string
+    public function getResponsable(): ?User
     {
         return $this->responsable;
     }
 
-    public function setResponsable(?string $responsable): static
+    public function setResponsable(?User $responsable): static
     {
         $this->responsable = $responsable;
 

@@ -24,12 +24,12 @@ final class AdminController extends AbstractController
         // 1. Filtrage de la liste par état 
         $etatFiltreId = $request->query->get('etat');
 
-       
+
         if ($etatFiltreId) {
             $etatFiltreObj = $etatRepository->find($etatFiltreId);
 
             if ($etatFiltreObj) {
-                $tickets = $ticketRepository->findBy(['etat' => $etatFiltreObj->getEtat()]);
+                $tickets = $ticketRepository->findBy(['etat' => $etatFiltreObj]);
             } else {
                 $tickets = [];
             }
@@ -56,7 +56,7 @@ final class AdminController extends AbstractController
 
 
                     if ($etatChoisi) {
-                        $ticketAModifier->setEtat($etatChoisi->getEtat());
+                        $ticketAModifier->setEtat($etatChoisi);
 
                         if ($etatChoisi->getEtat() === 'Ferme') {
                             $ticketAModifier->setDateCloture(new \DateTimeImmutable());
