@@ -31,7 +31,12 @@ class UserType extends AbstractType
         $user->setRoles($role ? [$role] : []);
     },
         ])
-        ->add('password')
+        ->add('password', PasswordType::class, [
+    'mapped' => false,
+    'required' => true,
+    'label' => 'Nouveau mot de passe',
+    'attr' => ['placeholder' => 'Laisser vide pour ne pas changer'],
+])
     ;
 }
 
