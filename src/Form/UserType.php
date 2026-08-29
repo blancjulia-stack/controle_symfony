@@ -22,8 +22,14 @@ class UserType extends AbstractType
 
             ],
             'expanded' => true,  
-            'multiple' => true,  
+            'multiple' => false,  
             'label' => 'Rôles',
+            'getter' => function (User $user): ?string {
+        return $user->getRoles()[0] ?? null;
+    },
+    'setter' => function (User $user, ?string $role): void {
+        $user->setRoles($role ? [$role] : []);
+    },
         ])
         ->add('password')
     ;

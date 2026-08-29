@@ -24,10 +24,8 @@ final class AdminController extends AbstractController
         EtatRepository $etatRepository,
         EntityManagerInterface $entityManager
     ): Response {
-        // 1. Filtrage de la liste par état 
+        //  Filtrage de la liste par état ------------------------------------------------------------------------------------------------------------------------------------------
         $etatFiltreId = $request->query->get('etat');
-
-
         if ($etatFiltreId) {
             $etatFiltreObj = $etatRepository->find($etatFiltreId);
 
@@ -39,10 +37,9 @@ final class AdminController extends AbstractController
         } else {
             $tickets = $ticketRepository->findAll();
         }
-
         $etats = $etatRepository->findAll();
 
-        // 2. Gestion du formulaire d'édition 
+        //  Gestion du formulaire d'édition -------------------------------------------------------------------------------------------------------------------------------------------------------
         $ticketId = $request->query->get('id');
         $form = null;
         $ticketAModifier = null;

@@ -40,7 +40,7 @@
 							{% if is_granted('ROLE_ADMIN') %}
 								
 								<a href="{{ path('app_admin') }}" class="btn btn-outline-secondary mb-3">
-									← Retour à l'administration
+									Administration
 								</a>
 							{% endif %}
 
@@ -48,9 +48,9 @@
 							{% if is_granted('ROLE_EMPLOYE') %}
 								<a href="{{ url_employe }}">Employé</a>
 							{% endif %}
-							<a href="{{ path('app_logout') }}">Se déconnecter</a>
+							<a href="{{ path('app_logout') }}" class="btn  btn-danger mb-3">Se déconnecter</a>
 						{% else %}
-							<a href="{{ path('app_login') }}">Se connecter</a>
+							<a href="{{ path('app_login') }}" class="btn btn-warning mb-3">Se connecter</a>
 						{% endif %}
 					</li>
 				</ul>
@@ -60,6 +60,21 @@
 
 
 	<body>
+		<div class="container mt-3">
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+</div>
 		<div class="example-wrapper" style="margin: 1em auto; max-width: 800px; width: 95%;"> {% block body %}{% endblock %}
 			</div>
 		</body>

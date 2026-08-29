@@ -25,16 +25,6 @@
 			<button type="submit" class="btn btn-primary">Envoyer</button>
 			{{ form_end(clientForm) }}
 
-			{% for message in app.flashes('success') %}
-				<div class="alert alert-success">
-					{{ message }}
-				</div>
-			{% endfor %}
-
-			{% for message in app.flashes('error') %}
-				<div class="alert alert-danger">
-					{{ message }}
-				</div>
-			{% endfor %}
+			
 		
 {% endblock %}

@@ -20,12 +20,13 @@ final class EmployeController extends AbstractController
         TicketRepository $ticketRepository,
         EtatRepository $etatRepository,
         EntityManagerInterface $entityManager): Response
+
+         //  Filtrage de la liste par état ------------------------------------------------------------------------------------------------------------------------------------------
     {
         $etatFiltreId = $request->query->get('etat');
          
         if ($etatFiltreId) {
             $etatFiltreObj = $etatRepository->find($etatFiltreId);
-
             if ($etatFiltreObj) {
                 $tickets = $ticketRepository->findBy(['etat' => $etatFiltreObj]);
             } else {
@@ -34,8 +35,9 @@ final class EmployeController extends AbstractController
         } else {
             $tickets = $ticketRepository->findAll();
         }
-
         $etats = $etatRepository->findAll();
+
+         //  Gestion du formulaire d'édition -------------------------------------------------------------------------------------------------------------------------------------------------------
            $ticketId = $request->query->get('id');
         $form = null;
         $ticketForEmploye = null;

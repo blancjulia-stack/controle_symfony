@@ -18,9 +18,9 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_etat_index') }}">back to list</a>
+    <a href="{{ path('app_etat_index') }}"class="btn btn-outline-success mb-3">back to list</a>
 
-    <a href="{{ path('app_etat_edit', {'id': etat.id}) }}">edit</a>
+    <a href="{{ path('app_etat_edit', {'id': etat.id}) }}"class="btn btn-outline-dark mb-3">edit</a>
 
     {{ include('etat/_delete_form.html.twig') }}
 {% endblock %}

@@ -23,8 +23,8 @@
                 <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
                 <td>{{ user.password }}</td>
                 <td>
-                    <a href="{{ path('app_user_show', {'id': user.id}) }}">show</a>
-                    <a href="{{ path('app_user_edit', {'id': user.id}) }}">edit</a>
+                    <a href="{{ path('app_user_show', {'id': user.id}) }}" class="btn btn-outline-secondary mb-3">show</a>
+                    <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-outline-secondary mb-3">edit</a>
                 </td>
             </tr>
         {% else %}
@@ -35,5 +35,8 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_user_new') }}">Create new</a>
+    <a href="{{ path('app_user_new') }}" class="btn btn-warning">Create new</a>
+     <a href="{{ path('app_admin') }}" class="btn btn-outline-secondary">
+                ← Retour à l'administration
+            </a>
 {% endblock %}

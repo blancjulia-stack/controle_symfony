@@ -10,12 +10,6 @@
         <div class="col-md-8">
             <h1>Bonjour administrateur</h1>
 
-            {% for message in app.flashes('success') %}
-                <div class="alert alert-success">{{ message }}</div>
-            {% endfor %}
-            {% for message in app.flashes('error') %}
-                <div class="alert alert-danger">{{ message }}</div>
-            {% endfor %}
 
             <h2>Visualisez les tickets selon leur état :</h2>
 
@@ -67,8 +61,8 @@
                 {{ form_row(ticketForm.responsable) }}
                 {{ form_row(ticketForm.categorie) }}
                 {{ form_row(ticketForm.dateCloture) }}
-                <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
-                <a href="{{ path('app_admin', { etat: app.request.query.get('etat') }) }}" class="btn btn-secondary mt-2">Annuler</a>
+                <button type="submit" class="btn btn-success mt-2">Enregistrer</button>
+                <a href="{{ path('app_admin', { etat: app.request.query.get('etat') }) }}" class="btn btn-danger mt-2">Annuler</a>
                 {{ form_end(ticketForm) }}
             {% endif %}
         </div>
