@@ -24,7 +24,7 @@ final class UserController extends AbstractController
             'users' => $userRepository->findAll(),
         ]);
     }
-
+//NEW----------------------------------------------------------------------------------------------------------
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
     public function new(
         Request $request, 
@@ -61,7 +61,7 @@ final class UserController extends AbstractController
             'form' => $form,
         ]);
     }
-
+//SHOW---------------------------------------------------------------------------------------------------------------
     #[Route('/{id}', name: 'app_user_show', methods: ['GET'])]
     public function show(User $user): Response
     {
@@ -69,7 +69,7 @@ final class UserController extends AbstractController
             'user' => $user,
         ]);
     }
-
+//EDIT---------------------------------------------------------------------------------------------------------------
     #[Route('/{id}/edit', name: 'app_user_edit', methods: ['GET', 'POST'])]
     public function edit(
         Request $request, 
@@ -107,7 +107,7 @@ final class UserController extends AbstractController
             'form' => $form,
         ]);
     }
-
+//DELETE----------------------------------------------------------------------------------------------------------
     #[Route('/{id}', name: 'app_user_delete', methods: ['POST'])]
     public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
