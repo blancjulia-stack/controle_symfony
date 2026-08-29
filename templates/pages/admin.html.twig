@@ -6,7 +6,7 @@
 <div class="container mt-4">
     <div class="row">
         
-        <!-- COLONNE GAUCHE (8/12) : Tickets & Édition -->
+        <!-- COLONNE GAUCHE  TICKET -->
         <div class="col-md-8">
             <h1>Bonjour administrateur</h1>
 
@@ -31,7 +31,7 @@
             </form>
 
             <hr>
-
+<--! LISTE TICKETS-->
             <h2>Liste des tickets :</h2>
             <ul class="list-group mb-4">
                 {% for ticket in tickets %}
@@ -49,7 +49,7 @@
                     <li class="list-group-item">Aucun ticket trouvé.</li>
                 {% endfor %}
             </ul>
-
+<!-- mODIF--------------------------------------------------------------------------------------------- -->
             {% if ticketAModifier %}
                 <hr>
                 <h2>Modifier le ticket #{{ ticketAModifier.id }}</h2>
@@ -67,7 +67,7 @@
             {% endif %}
         </div>
 
-        <!-- COLONNE DROITE (4/12) : Barre d'administration (CRUDs) -->
+        <!-- COLONNE DROITE ADMIN --------------------------------------------------------------------------------------------- -->
         <div class="col-md-4">
             <div class="card shadow-sm sticky-top" style="top: 20px;">
                 <div class="card-header bg-dark text-white">
